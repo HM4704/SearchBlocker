@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Search Blocker Settings</title>
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+    background: #f9f9f9;
+    color: #222;
+}
+
+h1 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: #555;
+    margin: 0 0 20px;
+    font-size: 0.9rem;
+}
+
+textarea {
+    width: 100%;
+    height: 200px;
+    font-family: monospace;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 0 2px rgba(41,128,185,0.15);
+}
+
+button#save {
+    margin-top: 10px;
+    padding: 9px 22px;
+    background: #2980b9;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+button#save:hover {
+    background: #2471a3;
+}
+
+#status {
+    display: inline-block;
+    margin-left: 12px;
+    color: #27ae60;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* Syntax hints */
+.hints {
+    margin-top: 24px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.hints-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #f0f4f8;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+    user-select: none;
+}
+
+.hints-header h2 {
+    font-size: 0.95rem;
+    margin: 0;
+    color: #333;
+}
+
+.hints-header .toggle-icon {
+    font-size: 0.8rem;
+    color: #666;
+    transition: transform 0.2s;
+}
+
+.hints-header.open .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.hints-body {
+    display: none;
+    padding: 16px;
+}
+
+.hints-body.open {
+    display: block;
+}
+
+.hint-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.hint-table th {
+    text-align: left;
+    padding: 5px 10px;
+    background: #f7f7f7;
+    border-bottom: 1px solid #e0e0e0;
+    color: #555;
+    font-weight: 600;
+}
+
+.hint-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+}
+
+.hint-table tr:last-child td {
+    border-bottom: none;
+}
+
+code {
+    background: #eef2f7;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: monospace;
+    font-size: 0.92em;
+    color: #c0392b;
+}
+
+.lang {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: bold;
+    border-radius: 3px;
+    padding: 1px 4px;
+    margin-right: 4px;
+    vertical-align: middle;
+    color: #fff;
+}
+
+.lang-de { background: #555; }
+.lang-en { background: #2980b9; }
+
+.de { color: #333; }
+.en { color: #555; font-style: italic; }
+</style>
+</head>
+
+<body>
+
+<h1>🔒 Blocked Search Terms / Gesperrte Suchbegriffe</h1>
+<p class="subtitle">
+    Ein Begriff pro Zeile &mdash; One term per line
+</p>
+
+<textarea id="terms" spellcheck="false" placeholder="instagram&#10;facebook&#10;soc:*gambling*&#10;re:bitcoin|ethereum"></textarea>
+
+<br>
+<button id="save">Speichern / Save</button>
+<span id="status"></span>
+
+<!-- Syntax hints accordion -->
+<div class="hints">
+    <div class="hints-header" id="hints-toggle">
+        <h2>💡 Regeltypen &amp; Syntax / Rule types &amp; syntax</h2>
+        <span class="toggle-icon">▼</span>
+    </div>
+    <div class="hints-body" id="hints-body">
+        <table class="hint-table">
+            <thead>
+                <tr>
+                    <th>Typ / Type</th>
+                    <th>Beispiel / Example</th>
+                    <th>Beschreibung / Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Literal</strong></td>
+                    <td><code>instagram</code></td>
+                    <td>
+                        <div class="de"><span class="lang lang-de">DE</span> Sperrt jede Suche, die diesen Begriff enthält.</div>
+                        <div class="en"><span class="lang lang-en">EN</span> Blocks any search containing this word.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Wildcard&nbsp;<code>*</code></strong></td>
+                    <td><code>*gambling*</code></td>
+                    <td>
+                        <div class="de"><span class="lang lang-de">DE</span> <code>*</code> steht für beliebig viele Zeichen. <code>social*</code> sperrt alles, das mit „social" beginnt.</div>
+                        <div class="en"><span class="lang lang-en">EN</span> <code>*</code> matches any characters. <code>social*</code> blocks anything starting with "social".</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Regex&nbsp;<code>re:</code></strong></td>
+                    <td><code>re:bitcoin|ethereum</code></td>
+                    <td>
+                        <div class="de"><span class="lang lang-de">DE</span> Regulärer Ausdruck nach dem Präfix <code>re:</code>. Für fortgeschrittene Muster.</div>
+                        <div class="en"><span class="lang lang-en">EN</span> Regular expression after the <code>re:</code> prefix. For advanced patterns.</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="margin: 14px 0 4px; font-size: 0.83rem; color: #777;">
+            <span class="lang lang-de">DE</span>
+            Groß-/Kleinschreibung wird ignoriert. Leerzeilen werden übersprungen.
+            &nbsp;&nbsp;
+            <span class="lang lang-en">EN</span>
+            Matching is case-insensitive. Blank lines are ignored.
+        </p>
+    </div>
+</div>
+
+<script src="options.js"></script>
+
+</body>
+</html>

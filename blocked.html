@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Search Blocked</title>
+
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 0 20px;
+    background: #f9f9f9;
+    color: #222;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 32px 36px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    color: #c0392b;
+}
+
+.subtitle {
+    color: #666;
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+}
+
+.detail {
+    background: #f4f4f4;
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.detail strong {
+    display: inline-block;
+    min-width: 110px;
+    color: #555;
+}
+
+.actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+#btn-back {
+    background: #2980b9;
+    color: #fff;
+}
+
+#btn-back:hover {
+    background: #2471a3;
+}
+
+#btn-back:disabled {
+    background: #aaa;
+    cursor: default;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🚫 Search Blocked</h1>
+    <p class="subtitle">This search was blocked by SearchBlocker.</p>
+
+    <div class="detail">
+        <strong>Matched rule:</strong>
+        <span id="term"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Search query:</strong>
+        <span id="query"></span>
+    </div>
+
+    <div class="actions">
+        <button id="btn-back">← Go Back</button>
+    </div>
+</div>
+
+<script src="blocked.js"></script>
+
+</body>
+</html>

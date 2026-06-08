@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>New Tab</title>
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-from: #1a1a2e;
+    --bg-to:   #16213e;
+    --accent:  #4f8ef7;
+    --text:    #f0f0f0;
+    --muted:   rgba(255,255,255,0.45);
+    --card-bg: rgba(255,255,255,0.07);
+    --card-border: rgba(255,255,255,0.12);
+    --input-bg: rgba(255,255,255,0.1);
+    --input-border: rgba(255,255,255,0.2);
+    --blocked-bg: rgba(192,57,43,0.18);
+    --blocked-border: rgba(192,57,43,0.5);
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-from), var(--bg-to));
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 0;
+}
+
+/* Clock */
+#clock {
+    font-size: 5rem;
+    font-weight: 200;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+#date {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.03em;
+}
+
+/* Greeting */
+#greeting {
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+/* Search box */
+.search-wrap {
+    position: relative;
+    width: 560px;
+    max-width: 90vw;
+}
+
+.search-wrap .icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+#search-input {
+    width: 100%;
+    padding: 16px 20px 16px 46px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 50px;
+    color: var(--text);
+    font-size: 1.05rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    backdrop-filter: blur(6px);
+}
+
+#search-input::placeholder {
+    color: var(--muted);
+}
+
+#search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,142,247,0.2);
+}
+
+/* Engine selector */
+.engine-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    justify-content: center;
+}
+
+.engine-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 5px 14px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.engine-btn:hover,
+.engine-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* Block warning */
+#block-warning {
+    display: none;
+    margin-top: 20px;
+    width: 560px;
+    max-width: 90vw;
+    background: var(--blocked-bg);
+    border: 1px solid var(--blocked-border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+#block-warning strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #e74c3c;
+}
+
+/* Settings link */
+.settings-link {
+    margin-top: 40px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+}
+
+.settings-link:hover {
+    color: var(--text);
+}
+</style>
+</head>
+<body>
+
+<div id="clock"></div>
+<div id="date"></div>
+<div id="greeting"></div>
+
+<div class="search-wrap">
+    <span class="icon">🔍</span>
+    <input
+        id="search-input"
+        type="text"
+        autofocus
+        placeholder="Suchen / Search …"
+        autocomplete="off"
+        spellcheck="false"
+    >
+</div>
+
+<div class="engine-row">
+    <button class="engine-btn active" data-engine="google">Google</button>
+    <button class="engine-btn" data-engine="bing">Bing</button>
+    <button class="engine-btn" data-engine="duckduckgo">DuckDuckGo</button>
+</div>
+
+<div id="block-warning"></div>
+
+<a class="settings-link" id="settings-link" href="#">⚙ Einstellungen / Settings</a>
+
+<script src="newtab.js"></script>
+</body>
+</html>
