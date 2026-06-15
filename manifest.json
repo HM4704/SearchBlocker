@@ -29,15 +29,15 @@
     "webNavigation"
   ],
   "host_permissions": [
-      "https://www.google.com/*",
-      "https://www.google.de/*",
-      "https://www.bing.com/*",
-      "https://duckduckgo.com/*"
+	  "<all_urls>"
   ],
   "content_scripts": [
     {
       "matches": [
-        "<all_urls>"
+        "https://www.google.com/*",
+        "https://www.google.de/*",
+        "https://www.bing.com/*",
+        "https://duckduckgo.com/*"
       ],
       "js": ["content.js"],
       "run_at": "document_start"
@@ -46,9 +46,6 @@
   "background": {
     "service_worker": "background.js"
   },
-  "background": {
-    "scripts": ["background.js"]
-  },  
   "options_page": "options.html",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
