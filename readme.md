@@ -25,114 +25,6 @@ When a search query matches a configured rule, the search is intercepted and rep
 
 ---
 
-
-## How It Works
-
-The extension monitors browser navigation events.
-
-When a URL is loaded, the extension:
-
-1. Extracts the search query (`q=` parameter).
-2. Compares it against the configured block rules.
-3. If a match is found:
-
-   * Navigation is interrupted.
-   * The user is redirected to a local "Search Blocked" page.
-
-Example:
-
-```text
-https://www.google.com/search?q=facebook+login
-```
-
-will be blocked if the keyword:
-
-```text
-facebook
-```
-
-exists in the block list.
-
----
-
-## Supported Rules
-
-### Simple Keyword
-
-```text
-facebook
-```
-
-Blocks:
-
-```text
-facebook
-facebook login
-how to use facebook
-```
-
----
-
-### Wildcard Rules
-
-The `*` character matches any sequence of characters.
-
-Examples:
-
-facebook
-crypto*
-*casino*
-bitcoin*wallet
-*.onion
-
-Meaning:
-
-- `crypto*` → starts with crypto
-- `*casino*` → contains casino
-- `bitcoin*wallet` → bitcoin followed by wallet
-- `*.onion` → contains text ending in .onion
-
----
-
-### Regular Expression
-
-Prefix a rule with:
-
-```text
-re:
-```
-
-Example:
-
-```text
-re:bitcoin|ethereum
-```
-
-Blocks:
-
-```text
-bitcoin wallet
-ethereum staking
-```
-
----
-
-Example:
-
-```text
-re:crypto.*
-```
-
-Blocks:
-
-```text
-crypto tax
-cryptocurrency wallet
-crypto exchange
-```
-
----
-
 ## Installation
 
 ### Google Chrome
@@ -413,6 +305,114 @@ Verify:
 2. Search query contains a blocked term.
 3. Browser extension has been reloaded.
 4. Search engine uses a standard `q=` query parameter.
+
+---
+
+## How It Works
+
+The extension monitors browser navigation events.
+
+When a URL is loaded, the extension:
+
+1. Extracts the search query (`q=` parameter).
+2. Compares it against the configured block rules.
+3. If a match is found:
+
+   * Navigation is interrupted.
+   * The user is redirected to a local "Search Blocked" page.
+
+Example:
+
+```text
+https://www.google.com/search?q=facebook+login
+```
+
+will be blocked if the keyword:
+
+```text
+facebook
+```
+
+exists in the block list.
+
+---
+
+## Supported Rules
+
+### Simple Keyword
+
+```text
+facebook
+```
+
+Blocks:
+
+```text
+facebook
+facebook login
+how to use facebook
+```
+
+---
+
+### Wildcard Rules
+
+The `*` character matches any sequence of characters.
+
+Examples:
+
+facebook
+crypto*
+*casino*
+bitcoin*wallet
+*.onion
+
+Meaning:
+
+- `crypto*` → starts with crypto
+- `*casino*` → contains casino
+- `bitcoin*wallet` → bitcoin followed by wallet
+- `*.onion` → contains text ending in .onion
+
+---
+
+### Regular Expression
+
+Prefix a rule with:
+
+```text
+re:
+```
+
+Example:
+
+```text
+re:bitcoin|ethereum
+```
+
+Blocks:
+
+```text
+bitcoin wallet
+ethereum staking
+```
+
+---
+
+Example:
+
+```text
+re:crypto.*
+```
+
+Blocks:
+
+```text
+crypto tax
+cryptocurrency wallet
+crypto exchange
+```
+
 
 ---
 
